@@ -1,0 +1,9 @@
+{
+  "sourceMode": "remote",
+  "refreshOnStart": true,
+  "allowStaleOnFailure": true,
+  "requestTimeoutMs": 30000,
+  "cacheDir": ".cache",
+  "userAgent": "aoe4world-mcp/0.1.0 (+local-development)",
+  "logLevel": "info"
+}
