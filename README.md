@@ -105,6 +105,81 @@ Smoke test:
 npm run smoke
 ```
 
+## Testing With MCP Clients
+
+Build the server first:
+
+```bash
+npm install
+npm run build
+```
+
+Optional local server config file in the repo root:
+
+```bash
+copy aoe4world-mcp.config.example.json aoe4world-mcp.config.json
+```
+
+### OpenAI Codex CLI
+
+Codex CLI can run local stdio MCP servers directly.
+
+Config file:
+
+```text
+C:\Users\<you>\.codex\config.toml
+```
+
+Add:
+
+```toml
+[mcp_servers.aoe4world]
+command = "node"
+args = ["C:\\P\\aoe4world-mcp\\dist\\index.js"]
+cwd = "C:\\P\\aoe4world-mcp"
+```
+
+Then start a new Codex session. The CLI should discover the server and expose its tools.
+
+### Gemini CLI
+
+Gemini CLI supports MCP settings globally or per project.
+
+Global config file:
+
+```text
+C:\Users\<you>\.gemini\settings.json
+```
+
+Project config file:
+
+```text
+<project>\\.gemini\\settings.json
+```
+
+Add:
+
+```json
+{
+  "mcpServers": {
+    "aoe4world": {
+      "command": "node",
+      "args": ["C:/P/aoe4world-mcp/dist/index.js"],
+      "cwd": "C:/P/aoe4world-mcp"
+    }
+  }
+}
+```
+
+Then restart Gemini CLI or reload MCP settings from the CLI.
+
+### Notes
+
+- This server uses stdio transport.
+- For MCP client configs, `node dist/index.js` is more reliable than wrapping through `npm start`.
+- If you use the optional repo config file, the server will load it automatically when `cwd` is `C:\P\aoe4world-mcp`.
+- `npm run smoke` is the fastest way to verify the server itself before wiring a client.
+
 ## Repository Layout
 
 ```text
