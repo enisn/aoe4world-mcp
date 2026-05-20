@@ -2,6 +2,16 @@
 
 Data-only Model Context Protocol server for Age of Empires 4 game knowledge.
 
+## Install
+
+Run as an npm package with `npx`:
+
+```bash
+npx @enisn/aoe4world-mcp
+```
+
+This starts the MCP server on stdio for a compatible client.
+
 ## Purpose
 
 This server exposes factual AoE4 data for other AI agents and applications.
@@ -155,12 +165,13 @@ Add:
 
 ```toml
 [mcp_servers.aoe4world]
-command = "node"
-args = ["C:\\P\\aoe4world-mcp\\dist\\index.js"]
-cwd = "C:\\P\\aoe4world-mcp"
+command = "npx"
+args = ["-y", "@enisn/aoe4world-mcp"]
 ```
 
 Then start a new Codex session. The CLI should discover the server and expose its tools.
+
+If you want custom runtime settings, add environment variables in the same MCP entry or use a local `aoe4world-mcp.config.json` in the process working directory.
 
 ### Gemini CLI
 
@@ -184,9 +195,8 @@ Add:
 {
   "mcpServers": {
     "aoe4world": {
-      "command": "node",
-      "args": ["C:/P/aoe4world-mcp/dist/index.js"],
-      "cwd": "C:/P/aoe4world-mcp"
+      "command": "npx",
+      "args": ["-y", "@enisn/aoe4world-mcp"]
     }
   }
 }
@@ -197,8 +207,9 @@ Then restart Gemini CLI or reload MCP settings from the CLI.
 ### Notes
 
 - This server uses stdio transport.
-- For MCP client configs, `node dist/index.js` is more reliable than wrapping through `npm start`.
-- If you use the optional repo config file, the server will load it automatically when `cwd` is `C:\P\aoe4world-mcp`.
+- For installed client configs, `npx -y @enisn/aoe4world-mcp` is the simplest public setup.
+- For local development, `node dist/index.js` is more reliable than wrapping through `npm start`.
+- If you use a repo-local config file, the server will load it automatically when `cwd` points at that directory.
 - `npm run smoke` is the fastest way to verify the server itself before wiring a client.
 
 ## Repository Layout
