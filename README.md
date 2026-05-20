@@ -24,6 +24,27 @@ The intended downstream flow is:
 
 The server caches a normalized local snapshot and serves from that snapshot during tool calls.
 
+## Legal Notes
+
+This repository is intended to stay as a code-only, non-commercial fan project.
+
+- The source code in this repository is licensed under the MIT License. See `LICENSE`.
+- The MIT License applies to this repository's code only, not to Microsoft-owned Age of Empires IV content.
+- See `NOTICE` for the project disclaimer and IP boundary statement.
+
+- Do not commit or redistribute raw game archives or other original game files.
+- Prefer runtime fetching and local cache generation over bundling copied datasets or icons into the repository.
+- Review Microsoft's Game Content Usage Rules before publishing or monetizing anything built on top of Age of Empires IV content.
+
+Attribution and disclaimer:
+
+> Age of Empires IV Copyright Microsoft Corporation.
+> aoe4world-mcp was created under Microsoft's "Game Content Usage Rules" using assets from Age of Empires IV, and it is not endorsed by or affiliated with Microsoft.
+
+Reference:
+
+- `https://www.xbox.com/en-US/developers/rules`
+
 ## Features
 
 - Latest-only dataset mode

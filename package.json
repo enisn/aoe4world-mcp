@@ -2,6 +2,7 @@
   "name": "aoe4world-mcp",
   "version": "0.1.0",
   "description": "Data-only Model Context Protocol server for Age of Empires 4 game knowledge.",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "bin": {
@@ -16,6 +17,14 @@
   "engines": {
     "node": ">=20"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/enisn/aoe4world-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/enisn/aoe4world-mcp/issues"
+  },
+  "homepage": "https://github.com/enisn/aoe4world-mcp#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.29.0",
     "zod": "^4.4.3"
